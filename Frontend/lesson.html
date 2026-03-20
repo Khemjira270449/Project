@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>เรียนออนไลน์</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+}
+
+.container {
+    display: flex;
+    height: 100vh;
+}
+
+.sidebar {
+    width: 300px;
+    background: #0f172a;
+    color: white;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.lesson {
+    padding: 12px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.lesson:hover {
+    background: #1e293b;
+}
+
+.active {
+    background: #3b82f6;
+}
+
+.content {
+    flex: 1;
+    padding: 20px;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    margin-top: 15px;
+}
+
+/* div สำหรับ YT Player */
+#video {
+    width: 100%;
+    height: 450px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h2>📚 บทเรียน</h2>
+        <div id="lessonList"></div>
+    </div>
+
+    <!-- Content -->
+    <div class="content">
+        <h2 id="title">เลือกบทเรียน</h2>
+
+        <div id="video"></div>
+
+        <div class="card">
+            <div style="background:#ddd;height:10px;border-radius:10px;">
+                <div id="progressBar" style="height:10px;width:0%;background:#3b82f6;border-radius:10px;"></div>
+            </div>
+            <p id="progressText">ความคืบหน้า 0%</p>
+        </div>
+
+        <div class="card">
+            <p id="contentText">เนื้อหาจะแสดงที่นี่</p>
+        </div>
+    </div>
+</div>
+
+<!-- กล่องแสดงเมื่อครบทุกบท -->
+<div id="completeBox" style="
+    display:none;
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    background:#22c55e;
+    color:white;
+    padding:20px;
+    border-radius:12px;
+    font-size:18px;
+    font-weight:bold;
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+">
+    🎉 เรียนครบแล้ว!
+    <div style="margin-top:10px;">
+        <button onclick="goQuiz()" style="
+            background:white;
+            color:#22c55e;
+            border:none;
+            padding:10px 15px;
+            border-radius:8px;
+            cursor:pointer;
+            font-weight:bold;
+        ">
+            📝 ทำแบบทดสอบ
+        </button>
+    </div>
+</div>
+
+<!-- YouTube API -->
+<script src="https://www.youtube.com/iframe_api"></script>
+<script src="lesson.js"></script>
+</body>
+</html>

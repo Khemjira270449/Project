@@ -1,0 +1,221 @@
+/* ===== IMPORT FONT ===== */
+@import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700&display=swap');
+
+:root {
+    --primary-color: #116df7;
+    --gradient-main: linear-gradient(135deg, #667eea, #764ba2);
+    --card-bg: rgba(255,255,255,0.1);
+}
+
+.course-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.course {
+    background: rgba(255,255,255,0.1);
+    padding: 25px;
+    border-radius: 18px;
+    backdrop-filter: blur(8px);
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.course:hover {
+    transform: translateY(-8px) scale(1.03);
+    background: rgba(255,255,255,0.2);
+}
+
+.course img {
+    width: 65px;
+    margin-bottom: 10px;
+}
+
+
+/* ===== RESET ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Sarabun', sans-serif;
+    background: var(--gradient-main);
+    color: white;
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 40px;
+    backdrop-filter: blur(10px);
+    background: rgba(255,255,255,0.1);
+}
+
+.logo {
+    font-weight: 700;
+    font-size: 18px;
+}
+
+/* ===== HERO ===== */
+.hero {
+    text-align: center;
+    padding: 60px 20px 30px;
+}
+
+.hero h1 {
+    font-size: 36px;
+}
+
+.hero p {
+    margin-top: 10px;
+    opacity: 0.9;
+}
+
+/* ===== BUTTON ===== */
+.hero-buttons {
+    margin-top: 20px;
+}
+
+.btn {
+    padding: 10px 20px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    margin: 5px;
+    font-weight: 600;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #4f8ef7, #6a5af9);
+    color: white;
+}
+
+.btn-outline {
+    background: transparent;
+    border: 1px solid white;
+    color: white;
+}
+
+/* ===== COURSE SECTION ===== */
+.courses {
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.courses h2 {
+    margin-bottom: 25px;
+    font-size: 28px;
+}
+
+/* GRID */
+.course-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+/* CARD */
+.course-card {
+    background: var(--card-bg);
+    padding: 20px;
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+    transition: 0.3s;
+}
+
+.course-card:hover {
+    transform: translateY(-5px);
+    background: rgba(255,255,255,0.2);
+}
+
+.course-card img {
+    width: 80px;
+    margin-bottom: 10px;
+}
+
+.course-card h3 {
+    font-size: 18px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 600px) {
+    .hero h1 {
+        font-size: 26px;
+    }
+
+/* ===== BUTTON HOVER ===== */
+.btn {
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 10px 25px rgba(79,142,247,0.4);
+}
+
+.btn-outline:hover {
+    background: white;
+    color: #4f46e5;
+    transform: translateY(-2px);
+}
+
+/* ===== CARD HOVER ===== */
+.course-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.course-card::before {
+    content: "";
+    position: absolute;
+    width: 120%;
+    height: 120%;
+    background: radial-gradient(circle, rgba(255,255,255,0.2), transparent);
+    top: -100%;
+    left: -100%;
+    transition: 0.5s;
+}
+
+.course-card:hover::before {
+    top: 0;
+    left: 0;
+}
+
+.course-card:hover {
+    transform: translateY(-8px) scale(1.03);
+}
+
+.hero {
+    position: relative;
+}
+
+/* ICON */
+.floating-icons img {
+    position: absolute;
+    width: 50px;
+    opacity: 0.8;
+}
+
+/* ตำแหน่ง */
+.i1 { top: 20%; left: 10%; }
+.i2 { top: 60%; right: 15%; }
+.i3 { bottom: 10%; left: 20%; }
+
+/* ลอย */
+.icon {
+    animation: float 4s ease-in-out infinite;
+}
+
+.i2 { animation-delay: 1s; }
+.i3 { animation-delay: 2s; }
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-15px); }
+    100% { transform: translateY(0px); }
+}
+}

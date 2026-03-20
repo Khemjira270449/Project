@@ -1,0 +1,79 @@
+/* ===== IMPORT FONT ===== */
+@import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700&display=swap');
+
+/* ===== RESET ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ===== BODY ===== */
+body {
+    font-family: 'Sarabun', sans-serif;
+    min-height: 100vh;
+    background: #5b6cff; /* ✅ สีเดียว ดู modern */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 60px 20px;
+    color: #fff;
+}
+
+/* ===== TITLE ===== */
+h1 {
+    font-size: 42px;
+    margin-bottom: 50px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+/* ===== CONTAINER ===== */
+.container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 30px;
+    width: 100%;
+    max-width: 1000px;
+}
+
+/* ===== CARD ===== */
+.card {
+    background: white;
+    color: #333;
+    padding: 50px 25px;
+    border-radius: 22px;
+    text-align: center;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+/* ===== ICON (โลโก้ใหญ่ขึ้นตรงนี้) ===== */
+.icon {
+    font-size: 80px; /* ✅ ใหญ่ขึ้นชัด ๆ */
+    margin-bottom: 20px;
+}
+
+/* ===== TITLE TEXT ===== */
+.title {
+    font-size: 22px;
+    font-weight: 600;
+}
+
+/* ===== HOVER EFFECT ===== */
+.card:hover {
+    transform: translateY(-10px) scale(1.05);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 500px) {
+    h1 {
+        font-size: 30px;
+    }
+
+    .icon {
+        font-size: 65px; /* มือถือเล็กลงนิด */
+    }
+}
