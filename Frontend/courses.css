@@ -1,0 +1,102 @@
+/* ===== IMPORT FONT ===== */
+@import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700&display=swap');
+
+/* ===== RESET ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ===== BODY (เปลี่ยนให้เหมือนธีมหลัก) ===== */
+body {
+    font-family: 'Sarabun', sans-serif;
+    min-height: 100vh;
+
+    /* 🔥 ใช้ gradient เดียวกัน */
+    background: linear-gradient(135deg, #1e3a8a, #0f172a);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 60px 20px;
+    color: #fff;
+}
+
+/* ===== BACKGROUND OVERLAY ===== */
+body::before {
+    content: "";
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: url("https://images.unsplash.com/photo-1519389950473-47ba0277781c") no-repeat center/cover;
+    opacity: 0.05;
+    z-index: -1;
+}
+
+/* ===== TITLE ===== */
+h1 {
+    font-size: 42px;
+    margin-bottom: 50px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+/* ===== CONTAINER ===== */
+.container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 30px;
+    width: 100%;
+    max-width: 1000px;
+}
+
+/* ===== CARD (ปรับเป็น glass style) ===== */
+.card {
+    background: rgba(255, 255, 255, 0.95);
+    color: #1e293b;
+
+    padding: 50px 25px;
+    border-radius: 22px;
+    text-align: center;
+    text-decoration: none;
+
+    backdrop-filter: blur(10px);
+
+    transition: all 0.3s ease;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+}
+
+/* ===== ICON ===== */
+.icon {
+    font-size: 80px;
+    margin-bottom: 20px;
+}
+
+/* ===== TITLE TEXT ===== */
+.title {
+    font-size: 22px;
+    font-weight: 600;
+}
+
+/* ===== HOVER EFFECT (ให้เข้าธีมฟ้า) ===== */
+.card:hover {
+    transform: translateY(-10px) scale(1.05);
+
+    /* 🔥 เพิ่ม glow ฟ้า */
+    box-shadow: 0 20px 50px rgba(59,130,246,0.35);
+
+    /* 🔥 สี hover */
+    background: linear-gradient(135deg, #dbeafe, #ffffff);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 500px) {
+    h1 {
+        font-size: 30px;
+    }
+
+    .icon {
+        font-size: 65px;
+    }
+}

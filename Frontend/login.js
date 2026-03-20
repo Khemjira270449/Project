@@ -1,51 +1,96 @@
-const BASE_URL = 'http://localhost:5000'
-
-const validateData = (userData) => {
-    let errors = []
-    if (!userData.email)    errors.push('กรุณากรอกอีเมล')
-    if (!userData.password) errors.push('กรุณากรอกรหัสผ่าน')
-    return errors
-}
-
 const submitData = async () => {
-    let emailDOM    = document.querySelector('input[name=email]')  // ✅ แก้ emil
-    let passwordDOM = document.querySelector('input[name=password]')
-    let messageDOM  = document.getElementById('message')
+
+    // ================= DOM ELEMENTS =================
+    const emailDOM    = document.querySelector('input[name=email]')
+    const passwordDOM = document.querySelector('input[name=password]')
+    const messageDOM  = document.getElementById('message')
+
+
+    // ================= RESET =================
+    emailDOM.style.border    = ''
+    passwordDOM.style.border = ''
+    emailDOM.classList.remove('error')
+    passwordDOM.classList.remove('error')
+
 
     try {
+
+        // ================= รวบค่าจาก Form =================
         const userData = {
-            email:    emailDOM.value,    // ✅ เพิ่ม emailDOM
-            password: passwordDOM.value,
+            email    : emailDOM.value.trim(),
+            password : passwordDOM.value.trim(),
         }
 
-        const errors = validateData(userData)
+
+        // ================= VALIDATE =================
+        const errors = []
+
+        // เช็คอีเมล
+        if (!userData.email) {
+            errors.push('กรุณากรอกอีเมล')
+            emailDOM.classList.add('error')
+        }
+
+        // เช็ครหัสผ่าน
+        if (!userData.password) {
+            errors.push('กรุณากรอกรหัสผ่าน')
+            passwordDOM.classList.add('error')
+        } else if (userData.password.length < 8) {
+            errors.push('รหัสผ่านต้องมีอย่างน้อย 8 ตัวอักษร')
+            passwordDOM.classList.add('error')
+        }
+
+        // หยุดทันทีถ้ามี error (ไม่ยิง API)
         if (errors.length > 0) {
-            throw { message: 'กรอกข้อมูลไม่ครบ!', errors: errors }
+            showMessage(messageDOM, '⚠️ กรุณากรอกข้อมูลให้ครบ', errors)
+            return
         }
 
-        // ✅ แก้ /users → /login
-        const response = await axios.post(`${BASE_URL}/login`, userData)
-        const user = response.data.user
 
-        // ✅ เก็บ user ไว้ใช้หน้าอื่น แล้ว redirect
+        // ================= CALL API =================
+        const response = await axios.post(`${BASE_URL}/login`, userData)
+        const user     = response.data.user
+
         localStorage.setItem('user', JSON.stringify(user))
+
+        // ไปหน้า courses เมื่อ login สำเร็จ
         window.location.href = 'courses.html'
 
+
     } catch (error) {
-        // ✅ แก้ลำดับ — เช็ค response ก่อน
+
+        // ================= ERROR HANDLER =================
+        let message = 'เกิดข้อผิดพลาด'
+        let errors  = []
+
         if (error.response) {
-            error.message = error.response.data.message
-            error.errors  = error.response.data.errors
+            message = error.response.data.message || 'เข้าสู่ระบบไม่สำเร็จ'
+            errors  = error.response.data.errors  || []
+
+            if (error.response.status === 401) {
+                message = 'อีเมลหรือรหัสผ่านไม่ถูกต้อง'
+            }
+        } else {
+            message = error.message
+            errors  = error.errors || []
         }
 
-        let html = `<div>${error.message}</div>`
-        if (error.errors && error.errors.length > 0) {  // ✅ แก้ erroe
-            html += '<ul>'                               // ✅ แก้ </url>
-            error.errors.forEach(e => { html += `<li>${e}</li>` })
-            html += '</ul>'
-        }
-
-        messageDOM.innerHTML = html
-        messageDOM.className = 'message danger'
+        showMessage(messageDOM, message, errors)
     }
+}
+
+
+// ================= HELPER =================
+// สร้าง HTML แจ้งเตือนแล้วแสดงใน messageDOM
+const showMessage = (messageDOM, title, errors = []) => {
+    let html = `<div>${title}</div>`
+
+    if (errors.length > 0) {
+        html += '<ul>'
+        errors.forEach(e => { html += `<li>${e}</li>` })
+        html += '</ul>'
+    }
+
+    messageDOM.innerHTML  = html
+    messageDOM.className  = 'message danger'
 }

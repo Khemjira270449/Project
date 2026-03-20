@@ -1,0 +1,94 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+}
+
+.container {
+    display: flex;
+    height: 100vh;
+}
+
+.sidebar {
+    width: 300px;
+    background: #0f172a;
+    color: white;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.lesson {
+    padding: 12px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.lesson:hover {
+    background: #1e293b;
+}
+
+.active {
+    background: #3b82f6;
+}
+
+.content {
+    flex: 1;
+    padding: 20px;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    margin-top: 15px;
+}
+
+/* video */
+#video {
+    width: 100%;
+    height: 450px;
+}
+
+/* progress bar */
+.progress-bg {
+    background: #ddd;
+    height: 10px;
+    border-radius: 10px;
+}
+
+.progress-bar {
+    height: 10px;
+    width: 0%;
+    background: #3b82f6;
+    border-radius: 10px;
+}
+
+/* complete box */
+.complete-box {
+    display: none;
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #22c55e;
+    color: white;
+    padding: 20px;
+    border-radius: 12px;
+    font-size: 18px;
+    font-weight: bold;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.complete-btn {
+    margin-top: 10px;
+}
+
+.complete-btn button {
+    background: white;
+    color: #22c55e;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <title>Courses</title>
-    <link rel="stylesheet" href="curses.css">
+    <link rel="stylesheet" href="courses.css">
 </head>
 <body>
 
@@ -27,6 +27,52 @@
     </a>
 
 </div>
+
+<script>
+    /* ============================================
+       🗺️ MAP courseKey → courses_id จริงใน DB
+       ============================================ */
+    const courseIdMap = {
+        'web':  1,
+        'java': 2,
+        'uiux': 3
+    };
+
+    document.querySelectorAll('.card').forEach(card => {
+        card.addEventListener('click', async function(e) {
+            e.preventDefault();
+
+            /* --- ดึง courseKey จาก href --- */
+            const href      = this.getAttribute('href');
+            const courseKey = href.split('course=')[1];
+            const courses_id = courseIdMap[courseKey];
+
+            /* --- เช็ค login --- */
+            const userData = JSON.parse(localStorage.getItem('user'));
+            const users_id = userData?.users_id;
+
+            if (!users_id) {
+                alert('กรุณา Login ก่อน');
+                window.location.href = 'login.html';
+                return;
+            }
+
+            /* --- ส่งแค่ enrollment (ไม่สร้าง course ใหม่) --- */
+            try {
+                await fetch('http://localhost:5000/enrollments', {
+                    method:  'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ users_id, courses_id })
+                });
+            } catch (err) {
+                console.error('Enrollment error:', err);
+            }
+
+            /* --- ไปหน้า lesson --- */
+            window.location.href = href;
+        });
+    });
+</script>
 
 </body>
 </html>

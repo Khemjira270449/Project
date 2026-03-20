@@ -4,66 +4,74 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tech Learn</title>
-
     <link rel="stylesheet" href="home.css">
 </head>
 <body>
 
-<section class="courses">
-    <h2>Courses Online</h2>
-    
+    <!-- ===== NAVBAR ===== -->
+    <header class="navbar">
+        <div class="logo">TECH LEARN</div>
+    </header>
 
-    <div class="course-list">
 
-        <div class="course-card">
-            <img src="https://cdn-icons-png.flaticon.com/512/2721/2721297.png">
-            <h3>Web Development</h3>
+    <!-- ===== HERO ===== -->
+    <main class="hero">
+
+        <div class="hero-box">
+            <h1>เริ่มต้นเรียนรู้ไปพร้อมกัน</h1>
+            <p>ลงทะเบียนก่อนเข้าสู่ระบบ</p>
+
+            <div id="auth-buttons"></div>
+
+            <div class="buttons">
+                <button class="btn btn-primary" onclick="goToRegister()">ลงทะเบียน</button>
+                <button class="btn btn-outline" onclick="window.location.href='login.html'">เข้าสู่ระบบ</button>
+            </div>
         </div>
 
-        <div class="course-card">
-            <img src="https://cdn-icons-png.flaticon.com/512/2103/2103832.png">
-            <h3>Java Programming</h3>
+        <!-- ===== DECORATION ICONS ===== -->
+         <div class="bg-icons">
+            <img src="https://cdn-icons-png.flaticon.com/512/2721/2721264.png" class="bg-icon b1">
+            <img src="https://cdn-icons-png.flaticon.com/512/919/919828.png" class="bg-icon b2">
+            <img src="https://cdn-icons-png.flaticon.com/512/1055/1055687.png" class="bg-icon b3">
+            <img src="https://cdn-icons-png.flaticon.com/512/4149/4149670.png" class="bg-icon b4">
         </div>
 
-        <div class="course-card">
-            <img src="https://cdn-icons-png.flaticon.com/512/4149/4149670.png">
-            <h3>AI & Machine Learning</h3>
+    </main>
+
+
+    <!-- ===== COURSES ===== -->
+    <section class="courses">
+        <h2>Courses Online</h2>
+
+        <div class="course-list">
+
+            <div class="course-card">
+                <img src="https://cdn-icons-png.flaticon.com/512/2721/2721297.png">
+                <h3>Web Development</h3>
+            </div>
+
+            <div class="course-card">
+                <img src="https://cdn-icons-png.flaticon.com/512/2103/2103832.png">
+                <h3>Java Programming</h3>
+            </div>
+
+            <div class="course-card">
+                <img src="https://cdn-icons-png.flaticon.com/512/4149/4149670.png">
+                <h3>AI & Machine Learning</h3>
+            </div>
+
+            <div class="course-card">
+                <img src="https://cdn-icons-png.flaticon.com/512/4248/4248443.png">
+                <h3>Data Science</h3>
+            </div>
+
         </div>
-
-        <div class="course-card">
-            <img src="https://cdn-icons-png.flaticon.com/512/4248/4248443.png">
-            <h3>Data Science</h3>
-        </div>
-
-    </div>
-</section>
-
-<header class="navbar">
-    <div class="logo">TECH LEARN</div>
-</header>
-
-<main class="hero">
-    <div class="hero-box">
-        <h1>เริ่มต้นเรียนรู้เทคโนโลยี</h1>
-        <p>สมัครเรียนหรือเข้าสู่ระบบเพื่อเริ่มต้นใช้งาน</p>
-        
-        <div id="auth-buttons"></div>
-
-        <div class="buttons">
-            <button class="btn btn-primary" onclick="goToRegister()">ลงทะเบียน</button>
-            <button class="btn btn-outline" onclick="goToRegister()">เข้าสู่ระบบ</button>
-        </div>
-    </div>
+    </section>
 
 
+    <!-- ===== SCRIPTS ===== -->
+    <script src="home.js"></script>
 
-<div class="floating-icons">
-    <img src="https://cdn-icons-png.flaticon.com/512/2721/2721297.png" class="icon i1">
-    <img src="https://cdn-icons-png.flaticon.com/512/2103/2103832.png" class="icon i2">
-    <img src="https://cdn-icons-png.flaticon.com/512/4149/4149670.png" class="icon i3">
-</div>
-</main>
-
-<script src="home.js"></script>
 </body>
 </html>

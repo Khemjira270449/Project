@@ -1,37 +1,91 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Coursesonline</title>
-  <link rel="stylesheet" href="styles.css">
+    <meta charset="UTF-8">
+    <title>Login</title>
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<div class="container">
-  <div class="header">
-    <img src="https://cdn-icons-png.flaticon.com/512/2436/2436874.png" alt="การเรียน">
-    Courses Online
-  </div>
 
-  <!-- อีเมล -->
-  <div class="form-input">
-    <div class="header-form">อีเมล <span class="required">*</span></div>
-    <input name="email" type="email" placeholder="example@email.com">
-  </div>
+    <div class="container">
 
-  <!-- รหัสผ่าน -->
-  <div class="form-input">
-    <div class="header-form">รหัสผ่าน <span class="required">*</span></div>
-    <input name="password" type="password" placeholder="อย่างน้อย 8 ตัวอักษร">
-  </div>
+        <div class="header">
+            <img src="https://cdn-icons-png.flaticon.com/512/2721/2721268.png" alt="logo">
+            <h1>Courses Online</h1>
+            <p>พื้นฐานการเขียนเว็บไซต์ HTML, CSS, JavaScript</p>
+        </div>
 
-  <div id="message" class="message"></div>
-  <button onclick="submitData()" class="button">เข้าสู่ระบบ(Login)</button>
-  <div class="login-link"><a href="signin.html">สมัครสมาชิก</a></div>
-</div>
+        <div class="form-card">
 
-<!-- ✅ เพิ่ม 2 บรรทัดนี้ก่อนปิด body -->
-<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
-<script src="login.js"></script>
+            <div class="form-input">
+                <label class="header-form">อีเมล <span class="required">*</span></label>
+                <input id="emailInput" type="email" placeholder="example@email.com">
+            </div>
+
+            <div class="form-input">
+                <label class="header-form">รหัสผ่าน <span class="required">*</span></label>
+                <input id="passwordInput" type="password" placeholder="อย่างน้อย 8 ตัวอักษร">
+            </div>
+
+            <div id="message" class="message"></div>
+
+            <button onclick="handleLogin()" class="button">เข้าสู่ระบบ (Login)</button>
+
+            <div class="login-link"><a href="signin.html">สมัครสมาชิก</a></div>
+
+        </div>
+
+    </div>
+
+    <script>
+        /* ============================================
+           🔐 LOGIN VALIDATION
+           ============================================ */
+
+        function handleLogin() {
+            const email    = document.getElementById('emailInput').value.trim();
+            const password = document.getElementById('passwordInput').value.trim();
+            const messageDOM = document.getElementById('message');
+
+            /* --- Reset --- */
+            messageDOM.className = 'message';
+            messageDOM.innerHTML = '';
+            document.getElementById('emailInput').classList.remove('error');
+            document.getElementById('passwordInput').classList.remove('error');
+
+            /* --- Validate --- */
+            const errors = [];
+
+            if (!email) {
+                errors.push('กรุณากรอกอีเมล');
+                document.getElementById('emailInput').classList.add('error');
+            }
+
+            if (!password) {
+                errors.push('กรุณากรอกรหัสผ่าน');
+                document.getElementById('passwordInput').classList.add('error');
+            }
+
+            /* --- Show errors --- */
+            if (errors.length > 0) {
+                let html = '<div>กรุณากรอกข้อมูลให้ครบ!</div><ul>';
+                errors.forEach(e => { html += `<li>${e}</li>`; });
+                html += '</ul>';
+
+                messageDOM.innerHTML   = html;
+                messageDOM.className   = 'message danger';
+                return;
+            }
+
+            /* --- Success --- */
+            messageDOM.innerHTML = 'เข้าสู่ระบบสำเร็จ! กำลังพาไปหน้าคอร์ส...';
+            messageDOM.className = 'message success';
+
+            setTimeout(() => {
+                window.location.href = 'courses.html';
+            }, 1500);
+        }
+    </script>
+
 </body>
 </html>

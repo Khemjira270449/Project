@@ -1,169 +1,342 @@
 <!DOCTYPE html>
 <html lang="th">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Coursesonline</title>
-  <link rel="stylesheet" href="styles.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coursesonline</title>
+    <link rel="stylesheet" href="styles.css">
 </head>
 
 <body>
-<div class="form-dard">
-<div class="container">
 
-  <div class="header">
-    <img src="https://cdn-icons-png.flaticon.com/512/2436/2436874.png">
-    <h1>Courses Online</h1>
-    <p>แพลตฟอร์มเรียนออนไลน์ พัฒนาทักษะสู่อนาคต</p>
-  </div>
+    <div class="form-dard">
+        <div class="container">
 
-  <nav class="navbar">
-    <ul>
-      <li><a href="#"> Home</a></li>
-      <li><a href="#"> About</a></li>
-      <li><a href="#"> Services</a></li>
-      <li><a href="#"> Projects</a></li>
-      <li><a href="#"> Contact</a></li>
-      <div class="indicator"></div>
-    </ul>
-  </nav>
+            <!-- ================= HEADER ================= -->
+            <div class="header">
+                <img src="https://cdn-icons-png.flaticon.com/512/2436/2436874.png">
+                <h1>Courses Online</h1>
+                <p>แพลตฟอร์มเรียนออนไลน์ พัฒนาทักษะสู่อนาคต</p>
+            </div>
+            <!-- /.header -->
 
-  <div class="preview">
-    <h2>คอร์สยอดนิยม</h2>
-    <div class="course-list">
-      <div class="course">
-        <img src="https://cdn-icons-png.flaticon.com/512/2721/2721264.png">
-        <p>Web Development</p>
-      </div>
-      <div class="course">
-        <img src="https://cdn-icons-png.flaticon.com/512/919/919828.png">
-        <p>Java Programming</p>
-      </div>
-      <div class="course">
-        <img src="https://cdn-icons-png.flaticon.com/512/1055/1055687.png">
-        <p>UI/UX Design</p>
-      </div>
+            <!-- ================= NAVBAR ================= -->
+            <nav class="navbar">
+                <ul>
+                    <li><a href="#"> Home</a></li>
+                    <li><a href="#"> About</a></li>
+                    <li><a href="#"> Services</a></li>
+                    <li><a href="#"> Projects</a></li>
+                    <li><a href="#"> Contact</a></li>
+                    <div class="indicator"></div>
+                </ul>
+            </nav>
+            <!-- /.navbar -->
+
+            <!-- ================= COURSE PREVIEW ================= -->
+            <div class="preview">
+                <h2>คอร์สยอดนิยม</h2>
+
+                <div class="course-list">
+
+                    <div class="course">
+                        <img src="https://cdn-icons-png.flaticon.com/512/2721/2721264.png">
+                        <p>Web Development</p>
+                    </div>
+
+                    <div class="course">
+                        <img src="https://cdn-icons-png.flaticon.com/512/919/919828.png">
+                        <p>Java Programming</p>
+                    </div>
+
+                    <div class="course">
+                        <img src="https://cdn-icons-png.flaticon.com/512/1055/1055687.png">
+                        <p>UI/UX Design</p>
+                    </div>
+
+                </div>
+                <!-- /.course-list -->
+
+            </div>
+            <!-- /.preview -->
+
+            <!-- ================= REGISTER FORM ================= -->
+            <form id="registerForm">
+
+                <!-- คำนำหน้า -->
+                <div class="form-input">
+                    <div class="header-form">
+                        คำนำหน้า <span class="required">*</span>
+                    </div>
+                    <select name="title">
+                        <option value="">-- เลือกคำนำหน้า --</option>
+                        <option value="นาย">นาย</option>
+                        <option value="นาง">นาง</option>
+                        <option value="นางสาว">นางสาว</option>
+                        <option value="เด็กชาย">เด็กชาย</option>
+                        <option value="เด็กหญิง">เด็กหญิง</option>
+                        <option value="ไม่ระบุ">ไม่ระบุ</option>
+                    </select>
+                </div>
+
+                <!-- ชื่อ-นามสกุล -->
+                <div class="flex">
+
+                    <div class="form-input">
+                        <div class="header-form">
+                            ชื่อ <span class="required">*</span>
+                        </div>
+                        <input name="first_name" type="text" placeholder="ชื่อจริง">
+                    </div>
+
+                    <div class="form-input">
+                        <div class="header-form">
+                            นามสกุล <span class="required">*</span>
+                        </div>
+                        <input name="last_name" type="text" placeholder="นามสกุล">
+                    </div>
+
+                </div>
+                <!-- /.flex ชื่อ-นามสกุล -->
+
+                <!-- วันเกิด -->
+                <div class="form-input">
+                    <div class="header-form">วันเกิด</div>
+                    <input name="date_of_birth" type="date">
+                </div>
+
+                <!-- อีเมล -->
+                <div class="form-input">
+                    <div class="header-form">
+                        อีเมล <span class="required">*</span>
+                    </div>
+                    <input name="email" type="email" placeholder="example@email.com">
+                </div>
+
+                <!-- รหัสผ่าน -->
+                <div class="form-input">
+                    <div class="header-form">
+                        รหัสผ่าน <span class="required">*</span>
+                    </div>
+                    <input name="password" type="password" placeholder="อย่างน้อย 8 ตัวอักษร" autocomplete="new-password">
+                </div>
+
+                <!-- บทบาท + ระดับการศึกษา -->
+                <div class="flex">
+
+                    <div class="form-input">
+                        <div class="header-form">
+                            บทบาท <span class="required">*</span>
+                        </div>
+                        <select name="role">
+                            <option value="">-- เลือก --</option>
+                            <option value="student">นักเรียน</option>
+                            <option value="intructor">ผู้สอน</option>
+                        </select>
+                    </div>
+
+                    <div class="form-input">
+                        <div class="header-form">ระดับการศึกษา</div>
+                        <select name="education_level">
+                            <option value="">-- เลือก --</option>
+                            <option value="ประถมศึกษา">ประถมศึกษา</option>
+                            <option value="มัธยมศึกษา">มัธยมศึกษา</option>
+                            <option value="ปวช.">ปวช.</option>
+                            <option value="ปวส.">ปวส.</option>
+                            <option value="ปริญญาตรี">ปริญญาตรี</option>
+                            <option value="ปริญญาโท">ปริญญาโท</option>
+                            <option value="ปริญญาเอก">ปริญญาเอก</option>
+                        </select>
+                    </div>
+
+                </div>
+                <!-- /.flex บทบาท+การศึกษา -->
+
+                <!-- จังหวัด — Searchable Dropdown -->
+                <div class="form-input">
+                    <div class="header-form">จังหวัด</div>
+
+                    <div class="province-wrapper">
+                        <input
+                            type="text"
+                            id="provinceInput"
+                            placeholder="พิมพ์เพื่อค้นหาจังหวัด..."
+                            autocomplete="off"
+                            oninput="filterProvinces()"
+                            onfocus="showDropdown()"
+                            onblur="hideDropdown()"
+                        >
+                        <ul id="provinceDropdown" class="province-dropdown"></ul>
+                    </div>
+
+                    <!-- hidden input เพื่อส่งค่าจริง -->
+                    <input type="hidden" name="province" id="provinceValue">
+                </div>
+
+                <!-- MESSAGE + BUTTON -->
+                <div id="message" class="message"></div>
+
+                <button type="button" onclick="submitData()" class="button">
+                    สมัครสมาชิก
+                </button>
+
+                <div class="login-link">
+                    มีบัญชีแล้ว? <a href="login.html">เข้าสู่ระบบ</a>
+                </div>
+
+            </form>
+            <!-- /#registerForm -->
+
+        </div>
+        <!-- /.container -->
     </div>
-  </div>
+    <!-- /.form-dard -->
 
-  <!-- ✅ เพิ่ม <form> เปิดครอบทุก input -->
-  <form id="registerForm">
+    <!-- ================= SCRIPT ================= -->
+    <script src="https://cdn.jsdelivr.net/npm/axios@1.1.2/dist/axios.min.js"></script>
+    <script src="signin.js"></script>
 
-    <!-- คำนำหน้า -->
-    <div class="form-input">
-      <div class="header-form">คำนำหน้า <span class="required">*</span></div>
-      <select name="title">
-        <option value="">-- เลือกคำนำหน้า --</option>
-        <option value="นาย">นาย</option>
-        <option value="นาง">นาง</option>
-        <option value="นางสาว">นางสาว</option>
-        <option value="เด็กชาย">เด็กชาย</option>
-        <option value="เด็กหญิง">เด็กหญิง</option>
-        <option value="ไม่ระบุ">ไม่ระบุ</option>
-      </select>
-    </div>
+    <script>
+        /* ============================================
+           🗺️ PROVINCE SEARCHABLE DROPDOWN
+           ============================================ */
 
-    <!-- ชื่อ-นามสกุล -->
-    <div class="flex">
-      <div class="form-input">
-        <div class="header-form">ชื่อ <span class="required">*</span></div>
-        <input name="first_name" type="text" placeholder="ชื่อจริง">
-      </div>
-      <div class="form-input">
-        <div class="header-form">นามสกุล <span class="required">*</span></div>
-        <input name="last_name" type="text" placeholder="นามสกุล">
-      </div>
-    </div>
+        const provinces = [
+            "กรุงเทพมหานคร", "กระบี่", "กาญจนบุรี", "กาฬสินธุ์",
+            "กำแพงเพชร", "ขอนแก่น", "จันทบุรี", "ฉะเชิงเทรา",
+            "ชลบุรี", "ชัยนาท", "ชัยภูมิ", "ชุมพร",
+            "เชียงราย", "เชียงใหม่", "ตรัง", "ตราด",
+            "ตาก", "นครนายก", "นครปฐม", "นครพนม",
+            "นครราชสีมา", "นครศรีธรรมราช", "นครสวรรค์", "นนทบุรี",
+            "นราธิวาส", "น่าน", "บึงกาฬ", "บุรีรัมย์",
+            "ปทุมธานี", "ประจวบคีรีขันธ์", "ปราจีนบุรี", "ปัตตานี",
+            "พระนครศรีอยุธยา", "พะเยา", "พังงา", "พัทลุง",
+            "พิจิตร", "พิษณุโลก", "เพชรบุรี", "เพชรบูรณ์",
+            "แพร่", "ภูเก็ต", "มหาสารคาม", "มุกดาหาร",
+            "แม่ฮ่องสอน", "ยโสธร", "ยะลา", "ร้อยเอ็ด",
+            "ระนอง", "ระยอง", "ราชบุรี", "ลพบุรี",
+            "ลำปาง", "ลำพูน", "เลย", "ศรีสะเกษ",
+            "สกลนคร", "สงขลา", "สตูล", "สมุทรปราการ",
+            "สมุทรสงคราม", "สมุทรสาคร", "สระแก้ว", "สระบุรี",
+            "สิงห์บุรี", "สุโขทัย", "สุพรรณบุรี", "สุราษฎร์ธานี",
+            "สุรินทร์", "หนองคาย", "หนองบัวลำภู", "อ่างทอง",
+            "อำนาจเจริญ", "อุดรธานี", "อุตรดิตถ์", "อุทัยธานี",
+            "อุบลราชธานี"
+        ];
 
-    <!-- วันเกิด -->
-    <div class="form-input">
-      <div class="header-form">วันเกิด</div>
-      <input name="date_of_birth" type="date">
-    </div>
+        let dropdownVisible = false;
 
-    <!-- อีเมล -->
-    <div class="form-input">
-      <div class="header-form">อีเมล <span class="required">*</span></div>
-      <input name="email" type="email" placeholder="example@email.com">
-    </div>
+        function renderList(list) {
+            const dropdown = document.getElementById("provinceDropdown");
+            dropdown.innerHTML = "";
 
-    <!-- รหัสผ่าน -->
-    <div class="form-input">
-      <div class="header-form">รหัสผ่าน <span class="required">*</span></div>
-      <input name="password" type="password" placeholder="อย่างน้อย 8 ตัวอักษร" autocomplete="new-password">
-    </div>
+            if (list.length === 0) {
+                dropdown.innerHTML = `<li class="no-result">ไม่พบจังหวัด</li>`;
+            } else {
+                list.forEach(province => {
+                    const li = document.createElement("li");
+                    li.textContent = province;
+                    li.onmousedown = () => selectProvince(province);
+                    dropdown.appendChild(li);
+                });
+            }
 
-    <!-- บทบาท + ระดับการศึกษา -->
-    <div class="flex">
-      <div class="form-input">
-        <div class="header-form">บทบาท <span class="required">*</span></div>
-        <select name="role">
-          <option value="">-- เลือก --</option>
-          <option value="student">นักเรียน</option>
-          <option value="intructor">ผู้สอน</option>
-        </select>
-      </div>
-      <div class="form-input">
-        <div class="header-form">ระดับการศึกษา</div>
-        <select name="education_level">
-          <option value="">-- เลือก --</option>
-          <option value="ประถมศึกษา">ประถมศึกษา</option>
-          <option value="มัธยมศึกษา">มัธยมศึกษา</option>
-          <option value="ปวช.">ปวช.</option>
-          <option value="ปวส.">ปวส.</option>
-          <option value="ปริญญาตรี">ปริญญาตรี</option>
-          <option value="ปริญญาโท">ปริญญาโท</option>
-          <option value="ปริญญาเอก">ปริญญาเอก</option>
-        </select>
-      </div>
-    </div>
+            dropdown.style.display = "block";
+            dropdownVisible = true;
+        }
 
-    <!-- จังหวัด -->
-    <div class="form-input">
-      <div class="header-form">จังหวัด</div>
-      <select name="province">
-        <option value="">-- เลือกจังหวัด --</option>
-        <option>กรุงเทพมหานคร</option><option>กระบี่</option><option>กาญจนบุรี</option>
-        <option>กาฬสินธุ์</option><option>กำแพงเพชร</option><option>ขอนแก่น</option>
-        <option>จันทบุรี</option><option>ฉะเชิงเทรา</option><option>ชลบุรี</option>
-        <option>ชัยนาท</option><option>ชัยภูมิ</option><option>ชุมพร</option>
-        <option>เชียงราย</option><option>เชียงใหม่</option><option>ตรัง</option>
-        <option>ตราด</option><option>ตาก</option><option>นครนายก</option>
-        <option>นครปฐม</option><option>นครพนม</option><option>นครราชสีมา</option>
-        <option>นครศรีธรรมราช</option><option>นครสวรรค์</option><option>นนทบุรี</option>
-        <option>นราธิวาส</option><option>น่าน</option><option>บึงกาฬ</option>
-        <option>บุรีรัมย์</option><option>ปทุมธานี</option><option>ประจวบคีรีขันธ์</option>
-        <option>ปราจีนบุรี</option><option>ปัตตานี</option><option>พระนครศรีอยุธยา</option>
-        <option>พะเยา</option><option>พังงา</option><option>พัทลุง</option>
-        <option>พิจิตร</option><option>พิษณุโลก</option><option>เพชรบุรี</option>
-        <option>เพชรบูรณ์</option><option>แพร่</option><option>ภูเก็ต</option>
-        <option>มหาสารคาม</option><option>มุกดาหาร</option><option>แม่ฮ่องสอน</option>
-        <option>ยโสธร</option><option>ยะลา</option><option>ร้อยเอ็ด</option>
-        <option>ระนอง</option><option>ระยอง</option><option>ราชบุรี</option>
-        <option>ลพบุรี</option><option>ลำปาง</option><option>ลำพูน</option>
-        <option>เลย</option><option>ศรีสะเกษ</option><option>สกลนคร</option>
-        <option>สงขลา</option><option>สตูล</option><option>สมุทรปราการ</option>
-        <option>สมุทรสงคราม</option><option>สมุทรสาคร</option><option>สระแก้ว</option>
-        <option>สระบุรี</option><option>สิงห์บุรี</option><option>สุโขทัย</option>
-        <option>สุพรรณบุรี</option><option>สุราษฎร์ธานี</option><option>สุรินทร์</option>
-        <option>หนองคาย</option><option>หนองบัวลำภู</option><option>อ่างทอง</option>
-        <option>อำนาจเจริญ</option><option>อุดรธานี</option><option>อุตรดิตถ์</option>
-        <option>อุทัยธานี</option><option>อุบลราชธานี</option>
-      </select>
-    </div>
+        function filterProvinces() {
+            const keyword = document.getElementById("provinceInput").value.trim();
 
-    <div id="message" class="message"></div>
-    <!-- ✅ type="button" ป้องกัน submit อัตโนมัติ -->
-    <button type="button" onclick="submitData()" class="button">สมัครสมาชิก</button>
-    <div class="login-link">มีบัญชีแล้ว? <a href="login.html">เข้าสู่ระบบ</a></div>
+            if (keyword === "") {
+                renderList(provinces);
+            } else {
+                const filtered = provinces.filter(p => p.includes(keyword));
+                renderList(filtered);
+            }
 
-  </form>
-  <!-- ✅ ปิด </form> ถูกที่ -->
+            document.getElementById("provinceValue").value = "";
+        }
 
-</div>
-</div>
+        function showDropdown() {
+            const keyword = document.getElementById("provinceInput").value.trim();
+            const list = keyword
+                ? provinces.filter(p => p.includes(keyword))
+                : provinces;
+            renderList(list);
+        }
 
-<script src="https://cdn.jsdelivr.net/npm/axios@1.1.2/dist/axios.min.js"></script>
-<script src="signin.js"></script>
+        function hideDropdown() {
+            setTimeout(() => {
+                document.getElementById("provinceDropdown").style.display = "none";
+                dropdownVisible = false;
+            }, 150);
+        }
+
+        function selectProvince(province) {
+            document.getElementById("provinceInput").value  = province;
+            document.getElementById("provinceValue").value  = province;
+            document.getElementById("provinceDropdown").style.display = "none";
+        }
+    </script>
+
+    <style>
+        /* ============================================
+           🗺️ PROVINCE DROPDOWN STYLES
+           ============================================ */
+
+        .province-wrapper {
+            position: relative;
+        }
+
+        .province-dropdown {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: #1e293b;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 10px;
+            max-height: 200px;
+            overflow-y: auto;
+            z-index: 999;
+            list-style: none;
+            padding: 6px 0;
+            margin-top: 4px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+        }
+
+        .province-dropdown li {
+            padding: 10px 16px;
+            cursor: pointer;
+            font-size: 14px;
+            color: #e2e8f0;
+            transition: background 0.2s;
+        }
+
+        .province-dropdown li:hover {
+            background: rgba(59, 130, 246, 0.25);
+            color: #93c5fd;
+        }
+
+        .province-dropdown li.no-result {
+            color: #94a3b8;
+            cursor: default;
+            text-align: center;
+        }
+
+        .province-dropdown::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        .province-dropdown::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+        }
+    </style>
+
 </body>
+
 </html>
